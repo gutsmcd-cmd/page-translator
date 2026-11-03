@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>訳す 中継 / Yakusu relay</title>
+<title>訳す 中継 / Page Translator relay</title>
 <style>
 body{margin:0;font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;background:#f3eee4;color:#241f1a;display:grid;place-items:center;min-height:100vh;text-align:center}
 .c{padding:18px 20px;max-width:360px}.b{font-size:28px;color:#3e6b4c;font-weight:700}p{margin:.4em 0;font-size:14px}.m{color:#6e655c;font-size:12px}#n{font-variant-numeric:tabular-nums}
@@ -37,7 +37,7 @@ body{margin:0;font-family:"Segoe UI","Hiragino Sans","Meiryo",sans-serif;backgro
   }
   if (!op) {
     document.getElementById('s').textContent = 'このページは「訳す」ブックマークから自動で開きます。';
-    document.getElementById('e').textContent = 'This page opens automatically from the Yakusu bookmark.';
+    document.getElementById('e').textContent = 'This page opens automatically from the Page Translator bookmark.';
     return;
   }
   window.addEventListener('message', function (e) {
