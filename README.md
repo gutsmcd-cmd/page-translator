@@ -1,4 +1,4 @@
-# 訳す Yakusu — in-place page translator bookmarklet
+# 訳す Page Translator — in-place page translator bookmarklet
 
 Click a bookmark on any page (intranet and logged-in pages too) and its visible Japanese text turns into English where it sits. No install, no extension, no key.
 

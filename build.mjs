@@ -6,7 +6,7 @@ const ESB = '/workspace/keshigomu/node_modules/.bin/esbuild';
 const src = readFileSync('src/yakusu.js', 'utf8').replace('__RELAY_URL__', BASE + 'relay.html');
 writeFileSync('/tmp/yakusu.src.js', src);
 const min = execFileSync(ESB, ['/tmp/yakusu.src.js', '--minify', '--target=es2018', '--charset=utf8', '--legal-comments=none'], { encoding: 'utf8' }).trim();
-writeFileSync('site/yakusu.js', '/* 訳す Yakusu v' + VERSION + ' */\n' + min + '\n');
+writeFileSync('site/yakusu.js', '/* 訳す Page Translator v' + VERSION + ' */\n' + min + '\n');
 const enc = (code) => 'javascript:' + encodeURIComponent(code).replace(/'/g, '%27');
 const inline = enc(min.replace(/;$/, '') + ';void 0');
 const loaderCode = `(function(d){if(window.__yakusu){window.__yakusu.toggle();return}var s=d.createElement('script');s.onerror=function(){alert('訳す: このページは外部スクリプトを禁止しています。おすすめ版（インライン版）のブックマークを使ってください。\\nThis page blocks outside scripts. Use the recommended (inline) bookmark.')};try{s.src='${BASE}yakusu.js?'+Math.floor(Date.now()/36e5);(d.body||d.documentElement).appendChild(s)}catch(e){s.onerror()}})(document)`;

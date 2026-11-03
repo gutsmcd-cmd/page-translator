@@ -1,4 +1,4 @@
-/* 訳す Yakusu — in-place Japanese → English page translator (bookmarklet).
+/* 訳す Page Translator — in-place Japanese → English page translator (bookmarklet).
    Free, no key, no install. Text nodes only; DOM structure untouched. */
 (function () {
   var W = window, D = document;
@@ -55,7 +55,7 @@
     try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); sr.adoptedStyleSheets = [sh]; } catch (e) { el('style', '', CSS, sr); }
     var box = el('div', 'box', null, sr);
     var bar = el('div', 'bar', null, box);
-    var grip = el('span', 'grip', '訳', bar); grip.title = '訳す Yakusu — drag / ドラッグで移動';
+    var grip = el('span', 'grip', '訳', bar); grip.title = '訳す Page Translator — drag / ドラッグで移動';
     var seg = el('div', 'seg', null, bar);
     ui.en = el('button', '', 'EN', seg); ui.ja = el('button', '', 'JP', seg);
     ui.en.title = 'English'; ui.ja.title = '原文（日本語）/ Original';
