@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3eee4">
-<title>訳す — ページをその場で英語に / Page Translator</title>
-<meta name="description" content="ブックマークを押すだけで、日本語のページをその場で英語に。インストール不要・無料・ログインなし。">
+<title>Page Translator</title>
+<meta name="description" content="Click one bookmark and a Japanese page turns into English right where it is. No install, free, no login.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<script>try{if(localStorage.getItem("m-free-apps-lang")==="en")document.documentElement.lang="en";}catch(e){}</script>
+<script>try{if(localStorage.getItem("m-free-apps-lang")==="ja")document.documentElement.lang="ja";}catch(e){}</script>
 <style>
 :root{--paper:#f3eee4;--paper-2:#e7efe8;--card:#fffaf3;--ink:#241f1a;--muted:#6e655c;--line:#e3d6c4;--moss:#3e6b4c;--clay:#c46b4a;--gold:#e4b15c;--shadow:0 10px 30px rgba(36,31,26,.06);
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;--ui:"Avenir Next","Segoe UI","Hiragino Sans","Meiryo","Noto Sans JP",sans-serif}
@@ -140,10 +140,10 @@ details summary{cursor:pointer;font-weight:600}
 <script>
 (function(){
   var html=document.documentElement;
-  function set(l){html.lang=l;try{localStorage.setItem("m-free-apps-lang",l)}catch(e){}
+  function set(l,keep){html.lang=l;if(!keep)try{localStorage.setItem("m-free-apps-lang",l)}catch(e){}
     document.querySelectorAll("[data-set-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-set-lang")===l)});}
   document.querySelectorAll("[data-set-lang]").forEach(function(b){b.onclick=function(){set(b.getAttribute("data-set-lang"))}});
-  set(html.lang==="en"?"en":"ja");
+  set(html.lang==="ja"?"ja":"en",true);
   var ta=document.getElementById("code"),ok=document.getElementById("copied");
   document.getElementById("copy").onclick=function(){
     function done(){ok.hidden=false;setTimeout(function(){ok.hidden=true},2500)}
