@@ -2,15 +2,15 @@
 
 Click a bookmark on any page (intranet and logged-in pages too) and its visible Japanese text turns into English where it sits. No install, no extension, no key.
 
-Live: https://gutsmcd-cmd.github.io/yakusu/
+Live: https://gutsmcd-cmd.github.io/page-translator/
 
 ## Repo layout
-The repo root holds the published files (`index.html`, `yakusu.js`, `relay.html`, `icon.svg`). Locally `build.mjs` writes them to `site/`; copy them to the root after a rebuild.
+The repo root holds the published files (`index.html`, `page-translator.js`, `relay.html`, `icon.svg`). Locally `build.mjs` writes them to `site/`; copy them to the root after a rebuild.
 
 ## Files
-- `src/yakusu.js` is the readable source. `src/index.template.html` is the install page template.
-- `build.mjs` minifies with esbuild and writes `site/yakusu.js`, `site/index.html`, `bookmarklet-inline.txt` and `bookmarklet-loader.txt`.
-- `site/` is the folder to publish: `index.html` (install page), `yakusu.js` (hosted script for the loader), `relay.html` (CSP relay popup), `icon.svg`.
+- `src/page-translator.js` is the readable source. `src/index.template.html` is the install page template.
+- `build.mjs` minifies with esbuild and writes `site/page-translator.js`, `site/index.html`, `bookmarklet-inline.txt` and `bookmarklet-loader.txt`.
+- `site/` is the folder to publish: `index.html` (install page), `page-translator.js` (hosted script for the loader), `relay.html` (CSP relay popup), `icon.svg`.
 - `test/run.mjs` holds the Playwright tests (real sites, a local form page, a local CSP page and GitHub Docs). `shots/` holds the screenshots.
 
 ## Build
